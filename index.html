@@ -244,12 +244,12 @@
       padding: 16px;
     }
 
-    /* Floating Audio Guide Player Banner */
+    /* Minimal Audio Guide Player Banner */
     .tts-bar {
       background: #ecfdf5;
-      border: 2px solid #a7f3d0;
+      border: 1.5px solid #a7f3d0;
       border-radius: 16px;
-      padding: 14px 16px;
+      padding: 12px 14px;
       margin-bottom: 16px;
       display: flex;
       flex-direction: column;
@@ -258,103 +258,85 @@
 
     .tts-top-row {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .tts-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: bold;
-      color: #065f46;
-      font-size: 1em;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .tts-btn {
-      background: #059669;
-      color: #fff;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 24px;
-      font-size: 0.9em;
-      font-weight: bold;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(5,150,105,0.3);
-      min-height: 46px;
+    .audio-time-display {
+      font-size: 0.8em;
+      font-weight: 700;
+      color: #047857;
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .tts-btn.playing {
-      background: #dc2626;
-    }
-
-    .audio-progress-wrap {
+    .audio-player-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .audio-time-label {
-      font-size: 0.78em;
-      font-weight: 700;
-      color: #047857;
-      font-variant-numeric: tabular-nums;
-      min-width: 42px;
-      text-align: center;
+    .tts-play-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #059669;
+      color: #ffffff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05em;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(5,150,105,0.28);
+      flex-shrink: 0;
+      padding: 0;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .tts-play-circle:active {
+      transform: scale(0.95);
+    }
+
+    .tts-play-circle.playing {
+      background: #dc2626;
+      box-shadow: 0 2px 6px rgba(220,38,38,0.28);
     }
 
     .audio-seek-bar {
+      -webkit-appearance: none;
+      appearance: none;
       flex: 1;
       height: 8px;
-      accent-color: #059669;
+      border-radius: 999px;
+      background: #bbf7d0;
+      outline: none;
       cursor: pointer;
       margin: 0;
     }
 
-    .audio-controls-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .audio-ctrl-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .audio-mini-btn {
-      background: #ffffff;
-      color: #065f46;
-      border: 1.5px solid #a7f3d0;
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 0.8em;
-      font-weight: 700;
+    .audio-seek-bar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #059669;
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
       cursor: pointer;
-      min-height: 36px;
-      white-space: nowrap;
     }
 
-    .audio-mini-btn:active {
-      background: #d1fae5;
-    }
-
-    .audio-mini-btn.offline-ready {
-      background: #dcfce7;
-      border-color: #86efac;
-      color: #15803d;
+    .audio-seek-bar::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #059669;
+      border: 3px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+      cursor: pointer;
     }
 
     /* Day Hero Card */
@@ -1808,34 +1790,18 @@
         <div id="tripSearchResults" class="search-results-box"></div>
       </div>
 
-      <!-- Daily Podcast Audio Guide Player -->
+      <!-- Daily Audio Guide Player -->
       <div class="tts-bar" id="ttsBar">
         <audio id="dailyAudioPlayer" preload="metadata" playsinline></audio>
         <div class="tts-top-row">
-          <div class="tts-info">
-            <div style="min-width:0;">
-              <div id="ttsTitle" style="font-size:1.2em; font-weight:800; line-height:1.35;">🎧 真人語音導覽</div>
-              <div style="font-size:0.8em; font-weight:normal; color:#047857;" id="ttsStatus">阿信＆小雲雙人導覽｜點擊播放收聽</div>
-            </div>
-          </div>
-          <button class="tts-btn" id="ttsToggleBtn" onclick="toggleDailyAudio()">
-            <span id="ttsBtnIcon">▶</span> <span id="ttsBtnText">播放</span>
+          <div id="ttsTitle" style="font-size:1.2em; font-weight:800; line-height:1.35; color:#065f46; min-width:0;">🎧 語音導覽</div>
+          <div class="audio-time-display"><span id="audioCurTime">00:00</span> / <span id="audioDurTime">--:--</span></div>
+        </div>
+        <div class="audio-player-row">
+          <button type="button" class="tts-play-circle" id="ttsToggleBtn" onclick="toggleDailyAudio()" aria-label="播放或暫停語音導覽">
+            <span id="ttsBtnIcon">▶</span>
           </button>
-        </div>
-
-        <div class="audio-progress-wrap">
-          <span class="audio-time-label" id="audioCurTime">00:00</span>
           <input type="range" id="audioSeekBar" class="audio-seek-bar" min="0" max="100" value="0" step="0.1" aria-label="語音播放進度">
-          <span class="audio-time-label" id="audioDurTime">--:--</span>
-        </div>
-
-        <div class="audio-controls-row">
-          <div class="audio-ctrl-group">
-            <button type="button" class="audio-mini-btn" onclick="skipDailyAudio(-15)">⏪ -15秒</button>
-            <button type="button" class="audio-mini-btn" onclick="skipDailyAudio(15)">+15秒 ⏩</button>
-            <button type="button" class="audio-mini-btn" id="audioSpeedBtn" onclick="cycleAudioSpeed()">速度 1.0x</button>
-          </div>
-          <button type="button" class="audio-mini-btn" id="audioOfflineBtn" onclick="downloadAllAudios()">📥 離線下載全部</button>
         </div>
       </div>
 
@@ -3054,25 +3020,7 @@
       </div>
 
       <div class="section-card">
-        <h3 class="section-title"><span>🎧</span> 16 天語音導覽離線管理</h3>
-        <p style="font-size:0.92em; color:#64748b; margin:0 0 12px;">
-          出發前在家連 Wi-Fi 點一下，即可把 16 集真人雙人語音導覽（約 75 MB）全部存入這支手機，在紐西蘭山區無訊號也能聽！
-        </p>
-        <div id="settingsAudioStatus" style="background:#ecfdf5; border:1.5px solid #a7f3d0; border-radius:12px; padding:12px; font-size:0.92em; color:#065f46; font-weight:bold; margin-bottom:12px;">
-          檢查離線保存狀態中...
-        </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button type="button" id="settingsDownloadAllBtn" onclick="downloadAllAudios()" style="flex:1; min-width:180px; padding:14px; border-radius:12px; background:#059669; color:#ffffff; font-size:1em; font-weight:bold; border:none; cursor:pointer; box-shadow:0 2px 4px rgba(0,0,0,0.1);">
-            📥 離線下載全部 16 集
-          </button>
-          <button type="button" onclick="clearCachedAudios()" style="padding:14px 16px; border-radius:12px; background:#f8fafc; color:#475569; font-size:0.95em; font-weight:bold; border:1.5px solid #cbd5e1; cursor:pointer;">
-            清除語音快取
-          </button>
-        </div>
-      </div>
-
-      <div class="section-card">
-        <h3 class="section-title"><span>🔊</span> 故事與英文朗讀設定</h3>
+        <h3 class="section-title"><span>🔊</span> 語音朗讀設定</h3>
         <p style="font-size:0.92em; color:#64748b; margin:0 0 12px;">已深入調校親切溫暖的朗讀聲線與語調：</p>
         
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:14px;">
@@ -4215,7 +4163,6 @@
       detectLocationAndDate();
       checkInstallPrompt();
       setupServiceWorker();
-      refreshAudioCacheUI();
     });
 
     // Build Date Tabs
@@ -4754,12 +4701,9 @@
       return cachedVoices.find(v => v.lang.startsWith('zh')) || null;
     }
 
-    // Daily Podcast MP3 Audio Guide Player + Offline Cache Manager
+    // Daily MP3 Audio Guide Player (Minimal Play + Draggable Timeline)
     const AUDIO_CACHE_NAME = 'nz-senior-audio-v1';
-    const AUDIO_SPEEDS = [1.0, 1.25, 0.85];
-    let audioSpeedIdx = 0;
     let isAudioSeeking = false;
-    let isDownloadingAllAudios = false;
 
     function getDayAudioUrl(index) {
       const num = String(index + 1).padStart(2, '0');
@@ -4774,14 +4718,19 @@
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
+    function updateSeekBarFill(pct) {
+      const seek = document.getElementById('audioSeekBar');
+      if (!seek) return;
+      const clamped = Math.max(0, Math.min(100, pct || 0));
+      seek.style.background = `linear-gradient(to right, #059669 ${clamped}%, #bbf7d0 ${clamped}%)`;
+    }
+
     function setDailyAudioButtonUI(playing) {
       const btn = document.getElementById('ttsToggleBtn');
       const icon = document.getElementById('ttsBtnIcon');
-      const txt = document.getElementById('ttsBtnText');
       const bar = document.getElementById('ttsBar');
       if (btn) btn.classList.toggle('playing', playing);
       if (icon) icon.innerText = playing ? '⏸' : '▶';
-      if (txt) txt.innerText = playing ? '暫停' : '播放';
       if (bar) bar.classList.toggle('speaking-wave', playing);
     }
 
@@ -4789,17 +4738,6 @@
       const audio = document.getElementById('dailyAudioPlayer');
       const seek = document.getElementById('audioSeekBar');
       if (!audio) return;
-
-      try {
-        const savedSpeed = parseFloat(localStorage.getItem('preferred_audio_speed'));
-        const idx = AUDIO_SPEEDS.indexOf(savedSpeed);
-        if (idx !== -1) {
-          audioSpeedIdx = idx;
-          audio.playbackRate = AUDIO_SPEEDS[audioSpeedIdx];
-          const spdBtn = document.getElementById('audioSpeedBtn');
-          if (spdBtn) spdBtn.innerText = `速度 ${AUDIO_SPEEDS[audioSpeedIdx]}x`;
-        }
-      } catch (e) {}
 
       audio.addEventListener('loadedmetadata', () => {
         const durEl = document.getElementById('audioDurTime');
@@ -4815,48 +4753,43 @@
         if (curEl) curEl.innerText = formatAudioTime(audio.currentTime);
         if (durEl && isFinite(audio.duration) && audio.duration > 0) {
           durEl.innerText = formatAudioTime(audio.duration);
-          if (seek) seek.value = (audio.currentTime / audio.duration) * 100;
+          const pct = (audio.currentTime / audio.duration) * 100;
+          if (seek) seek.value = pct;
+          updateSeekBarFill(pct);
         }
       });
 
       audio.addEventListener('play', () => {
         setDailyAudioButtonUI(true);
-        const day = ITINERARY_DATA[currentDayIndex];
-        const statusEl = document.getElementById('ttsStatus');
-        if (statusEl && day) {
-          statusEl.innerText = `🎧 正在播放 Day ${day.day} 真人語音導覽...`;
-        }
         updateMediaSession(currentDayIndex);
       });
 
       audio.addEventListener('pause', () => {
         if (!isSpeaking) {
           setDailyAudioButtonUI(false);
-          const statusEl = document.getElementById('ttsStatus');
-          if (statusEl && audio.currentTime > 0 && (!isFinite(audio.duration) || audio.currentTime < audio.duration - 0.5)) {
-            statusEl.innerText = `⏸ 已暫停於 ${formatAudioTime(audio.currentTime)}｜點擊繼續播放`;
-          }
         }
       });
 
       audio.addEventListener('ended', () => {
         setDailyAudioButtonUI(false);
-        const statusEl = document.getElementById('ttsStatus');
-        if (statusEl) statusEl.innerText = '✅ 本集導覽播放完畢｜可隨時重聽';
+        updateSeekBarFill(100);
       });
 
       if (seek) {
         seek.addEventListener('input', () => {
           isAudioSeeking = true;
+          const pct = parseFloat(seek.value) || 0;
+          updateSeekBarFill(pct);
           if (isFinite(audio.duration) && audio.duration > 0) {
-            const targetSec = (parseFloat(seek.value) / 100) * audio.duration;
+            const targetSec = (pct / 100) * audio.duration;
             const curEl = document.getElementById('audioCurTime');
             if (curEl) curEl.innerText = formatAudioTime(targetSec);
           }
         });
         seek.addEventListener('change', () => {
+          const pct = parseFloat(seek.value) || 0;
           if (isFinite(audio.duration) && audio.duration > 0) {
-            audio.currentTime = (parseFloat(seek.value) / 100) * audio.duration;
+            audio.currentTime = (pct / 100) * audio.duration;
           }
           isAudioSeeking = false;
         });
@@ -4871,7 +4804,7 @@
       try {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: `Day ${day.day}｜${day.title}`,
-          artist: '阿信 ＆ 小雲（辜辜NZ 導覽）',
+          artist: '辜辜NZ 語音導覽',
           album: '紐西蘭南島 16 天語音導覽',
           artwork: [
             { src: './icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -4880,8 +4813,6 @@
         });
         navigator.mediaSession.setActionHandler('play', () => audio.play().catch(() => {}));
         navigator.mediaSession.setActionHandler('pause', () => audio.pause());
-        navigator.mediaSession.setActionHandler('seekbackward', () => skipDailyAudio(-15));
-        navigator.mediaSession.setActionHandler('seekforward', () => skipDailyAudio(15));
       } catch (e) {}
     }
 
@@ -4889,44 +4820,22 @@
       const day = ITINERARY_DATA[index];
       const audio = document.getElementById('dailyAudioPlayer');
       const titleEl = document.getElementById('ttsTitle');
-      const statusEl = document.getElementById('ttsStatus');
       const curEl = document.getElementById('audioCurTime');
       const durEl = document.getElementById('audioDurTime');
       const seek = document.getElementById('audioSeekBar');
 
-      if (titleEl && day) titleEl.innerText = `🎧 Day ${day.day}｜${day.title}`;
+      if (titleEl && day) titleEl.innerText = `🎧 Day ${day.day} 語音導覽`;
       if (curEl) curEl.innerText = '00:00';
       if (durEl) durEl.innerText = '--:--';
       if (seek) seek.value = 0;
+      updateSeekBarFill(0);
       setDailyAudioButtonUI(false);
 
       if (audio) {
         const url = getDayAudioUrl(index);
         audio.pause();
         audio.src = url;
-        audio.playbackRate = AUDIO_SPEEDS[audioSpeedIdx];
         audio.load();
-
-        if (statusEl) statusEl.innerText = '阿信＆小雲雙人導覽｜點擊播放收聽';
-        checkSingleAudioCached(url).then((isCached) => {
-          if (currentDayIndex === index && audio.paused && !isSpeaking && statusEl) {
-            statusEl.innerText = isCached
-              ? '✅ 本集已離線保存｜無網路也能聽'
-              : '阿信＆小雲雙人導覽｜點擊播放收聽';
-          }
-        });
-      }
-    }
-
-    async function checkSingleAudioCached(url) {
-      if (!('caches' in window)) return false;
-      try {
-        const cache = await caches.open(AUDIO_CACHE_NAME);
-        const absUrl = new URL(url, window.location.href).href;
-        const match = await cache.match(absUrl, { ignoreSearch: true });
-        return !!match;
-      } catch (e) {
-        return false;
       }
     }
 
@@ -4940,118 +4849,7 @@
         const res = await fetch(absUrl);
         if (res && res.status === 200) {
           await cache.put(absUrl, res.clone());
-          refreshAudioCacheUI();
         }
-      } catch (e) {}
-    }
-
-    async function refreshAudioCacheUI() {
-      const btn = document.getElementById('audioOfflineBtn');
-      const setStatus = document.getElementById('settingsAudioStatus');
-      const setBtn = document.getElementById('settingsDownloadAllBtn');
-      if (!('caches' in window)) {
-        if (btn) btn.style.display = 'none';
-        if (setStatus) setStatus.innerText = '此瀏覽器不支援離線語音快取（連線時仍可正常播放）';
-        return;
-      }
-      try {
-        const cache = await caches.open(AUDIO_CACHE_NAME);
-        let count = 0;
-        for (let i = 0; i < ITINERARY_DATA.length; i++) {
-          const absUrl = new URL(getDayAudioUrl(i), window.location.href).href;
-          if (await cache.match(absUrl, { ignoreSearch: true })) count++;
-        }
-        const total = ITINERARY_DATA.length;
-        if (!isDownloadingAllAudios) {
-          if (btn) {
-            if (count === total) {
-              btn.innerText = '✅ 16集已離線';
-              btn.classList.add('offline-ready');
-            } else if (count > 0) {
-              btn.innerText = `📥 下載全部 (${count}/${total})`;
-              btn.classList.remove('offline-ready');
-            } else {
-              btn.innerText = '📥 離線下載全部';
-              btn.classList.remove('offline-ready');
-            }
-          }
-          if (setStatus) {
-            setStatus.innerText = count === total
-              ? `✅ 太棒了！全部 ${total} 集真人語音導覽皆已離線保存，紐西蘭無訊號也能收聽！`
-              : `目前進度：已離線保存 ${count} / ${total} 集（建議出發前連 Wi-Fi 一次下載完畢）`;
-          }
-          if (setBtn) {
-            setBtn.innerText = count === total ? '✅ 全部 16 集已離線保存' : `📥 離線下載全部 16 集（剩餘 ${total - count} 集）`;
-          }
-        }
-      } catch (e) {}
-    }
-
-    async function downloadAllAudios() {
-      if (!('caches' in window)) {
-        alert('您的瀏覽器暫不支援離線下載，有網路時仍可直接線上收聽！');
-        return;
-      }
-      if (isDownloadingAllAudios) return;
-      if (!navigator.onLine) {
-        alert('目前沒有網路連線，請連上 Wi-Fi 後再點選離線下載！');
-        return;
-      }
-
-      const btn = document.getElementById('audioOfflineBtn');
-      const setStatus = document.getElementById('settingsAudioStatus');
-      const setBtn = document.getElementById('settingsDownloadAllBtn');
-
-      isDownloadingAllAudios = true;
-      let done = 0;
-      let failed = 0;
-      const total = ITINERARY_DATA.length;
-
-      try {
-        const cache = await caches.open(AUDIO_CACHE_NAME);
-        for (let i = 0; i < total; i++) {
-          const absUrl = new URL(getDayAudioUrl(i), window.location.href).href;
-          if (btn) btn.innerText = `⏳ 下載中 ${i + 1}/${total}`;
-          if (setBtn) setBtn.innerText = `⏳ 下載中 ${i + 1} / ${total} 集...`;
-          if (setStatus) setStatus.innerText = `正在下載第 ${i + 1} / ${total} 集語音導覽，請保持畫面開啟...`;
-
-          const existing = await cache.match(absUrl, { ignoreSearch: true });
-          if (existing) {
-            done++;
-            continue;
-          }
-          try {
-            const res = await fetch(absUrl);
-            if (res && res.status === 200) {
-              await cache.put(absUrl, res.clone());
-              done++;
-            } else {
-              failed++;
-            }
-          } catch (err) {
-            failed++;
-          }
-        }
-      } finally {
-        isDownloadingAllAudios = false;
-        await refreshAudioCacheUI();
-        const statusEl = document.getElementById('ttsStatus');
-        if (done === total && statusEl) {
-          statusEl.innerText = '✅ 全部 16 集已離線保存｜無網路也能聽';
-        }
-        if (failed > 0) {
-          alert(`已完成下載 ${done} 集，有 ${failed} 集因網路不穩未完成，可稍後再點一次補齊！`);
-        }
-      }
-    }
-
-    async function clearCachedAudios() {
-      if (!('caches' in window)) return;
-      if (!confirm('確定要清除手機中已離線下載的語音導覽檔案嗎？（之後連上 Wi-Fi 仍可隨時重新下載）')) return;
-      try {
-        await caches.delete(AUDIO_CACHE_NAME);
-        await refreshAudioCacheUI();
-        loadDailyAudio(currentDayIndex);
       } catch (e) {}
     }
 
@@ -5060,7 +4858,6 @@
       const day = ITINERARY_DATA[currentDayIndex];
       if (!day) return;
 
-      // If currently playing TTS fallback, stop it
       if (isSpeaking) {
         stopAudio();
         return;
@@ -5077,16 +4874,11 @@
         if (!audio.src || !audio.src.endsWith(url.replace('./', '/'))) {
           audio.src = url;
         }
-        audio.playbackRate = AUDIO_SPEEDS[audioSpeedIdx];
-        const statusEl = document.getElementById('ttsStatus');
-        if (statusEl) statusEl.innerText = '⏳ 載入真人語音導覽中...';
-
         const playPromise = audio.play();
         if (playPromise && typeof playPromise.then === 'function') {
           playPromise.then(() => {
             cacheAudioUrlIfNeeded(url);
           }).catch(() => {
-            // Fallback to built-in TTS when offline and audio not yet cached
             toggleDailyTTSFallback();
           });
         } else {
@@ -5100,31 +4892,11 @@
     function toggleDailyTTSFallback() {
       const day = ITINERARY_DATA[currentDayIndex];
       if (!day) return;
-      const statusEl = document.getElementById('ttsStatus');
-      if (statusEl) statusEl.innerText = '📡 目前離線且尚未下載此集，改用系統語音朗讀...';
       isSpeaking = true;
       setDailyAudioButtonUI(true);
       speakText(day.audioScript, () => {
         stopAudio();
       });
-    }
-
-    function skipDailyAudio(deltaSeconds) {
-      const audio = document.getElementById('dailyAudioPlayer');
-      if (!audio || !isFinite(audio.duration) || audio.duration <= 0) return;
-      audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + deltaSeconds));
-    }
-
-    function cycleAudioSpeed() {
-      audioSpeedIdx = (audioSpeedIdx + 1) % AUDIO_SPEEDS.length;
-      const speed = AUDIO_SPEEDS[audioSpeedIdx];
-      const audio = document.getElementById('dailyAudioPlayer');
-      if (audio) audio.playbackRate = speed;
-      const spdBtn = document.getElementById('audioSpeedBtn');
-      if (spdBtn) spdBtn.innerText = `速度 ${speed}x`;
-      try {
-        localStorage.setItem('preferred_audio_speed', String(speed));
-      } catch (e) {}
     }
 
     function stopAudio() {
