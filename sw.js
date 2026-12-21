@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nz-senior-app-v18';
+const CACHE_NAME = 'nz-senior-app-v19';
 const AUDIO_CACHE_NAME = 'nz-senior-audio-v1';
 const ASSETS_TO_CACHE = [
   './',

@@ -1794,7 +1794,7 @@
       <div class="tts-bar" id="ttsBar">
         <audio id="dailyAudioPlayer" preload="metadata" playsinline></audio>
         <div class="tts-top-row">
-          <div id="ttsTitle" style="font-size:1.2em; font-weight:800; line-height:1.35; color:#065f46; min-width:0;">🎧 語音導覽</div>
+          <div id="ttsTitle" style="font-size:1.2em; font-weight:800; line-height:1.35; color:#065f46; min-width:0;">🎧 導覽</div>
           <div class="audio-time-display"><span id="audioCurTime">00:00</span> / <span id="audioDurTime">--:--</span></div>
         </div>
         <div class="audio-player-row">
@@ -4824,7 +4824,7 @@
       const durEl = document.getElementById('audioDurTime');
       const seek = document.getElementById('audioSeekBar');
 
-      if (titleEl && day) titleEl.innerText = `🎧 Day ${day.day} 語音導覽`;
+      if (titleEl && day) titleEl.innerText = `🎧 Day ${day.day} 導覽`;
       if (curEl) curEl.innerText = '00:00';
       if (durEl) durEl.innerText = '--:--';
       if (seek) seek.value = 0;
